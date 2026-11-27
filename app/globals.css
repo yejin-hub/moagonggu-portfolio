@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 9%;
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 220 9% 46%;
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 357 74% 63%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 0 0% 45%;
+    --brand-strong: 0 0% 9%;
+    --chart-1: 0 0% 18%;
+    --chart-2: 0 0% 32%;
+    --chart-3: 0 0% 46%;
+    --chart-4: 0 0% 60%;
+    --chart-5: 0 0% 74%;
+    --success: 0 0% 38%;
+    --warning: 0 0% 32%;
+    --radius: 0.75rem;
+  }
+  .dark {
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 0 0% 14.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 0 0% 83.1%;
+    --chart-1: 0 0% 18%;
+    --chart-2: 0 0% 32%;
+    --chart-3: 0 0% 46%;
+    --chart-4: 0 0% 60%;
+    --chart-5: 0 0% 74%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    background: #ffffff;
+    color: #171717;
+  }
+
+  ::selection {
+    background: #e5e7eb;
+    color: #171717;
+  }
+
+  :focus-visible {
+    outline-color: #525252;
+  }
+}
+
+
+@layer base {
+  html { background: #ffffff; scroll-behavior: smooth; scroll-padding-top: 100px; }
+  body { min-width: 320px; color: #171717; letter-spacing: -.015em; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { overflow-wrap: anywhere; }
+  button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+  button, a { transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease; }
+  button:not(:disabled), a { cursor: pointer; }
+  button:disabled { cursor: not-allowed; opacity: .5; }
+  :focus-visible { outline: 2px solid #525252; outline-offset: 3px; }
+  input:not([type=checkbox]):not([type=radio]):not([type=file]), select, textarea { min-height: 44px; border-radius: 10px; font-size: 16px; }
+  input, select, textarea { max-width: 100%; }
+  input::placeholder, textarea::placeholder { color: #6b7280; }
+  button { border-radius: 10px; }
+  a[class*="border"][class*="px-"], a[class*="bg-"][class*="px-"] { border-radius: 10px; }
+  [role=status], [role=alert] { line-height: 1.75; }
+  [role=alert] { border-left: 3px solid #e75b62; padding: 12px 16px; background: #fff5f5; border-radius: 10px; }
+}
+.auth-card button { min-height: 48px; }
+.auth-card input { padding: 12px 14px; }
+.auth-card form { gap: 18px; }
+.auth-card label { color: #525252; font-weight: 500; }
+.auth-card h2 { color: #111; }
+.auth-card nav a { border-radius: 999px; }
+.site-header nav a { font-size: 13px; }
+.site-header > div:last-child a, .site-header > div:last-child button { min-height: 40px; display: inline-flex; align-items: center; border-radius: 999px; }
+.header-search input { min-height: 24px !important; }
+.hero-copy { max-width: 820px; }
+.mypage-content .text-neutral-600 { color: hsl(var(--muted-foreground)); }
+.mypage-content .bg-neutral-50 { background-color: hsl(var(--secondary)); }
+.mypage-content .border-neutral-200 { border-color: hsl(var(--border)); }
+.reveal-on-scroll { opacity: 1; }
+main > div { min-width: 0; }
+article, aside { border-radius: 20px; }
+@media (max-width: 1023px) {
+  .header-search { order: 5; flex-basis: 100%; }
+}
+@media (max-width: 639px) {
+  .site-header { gap: 10px; }
+  .site-header nav { order: 3; flex: 1 1 auto; }
+  .site-header > div:last-child { margin-left: auto; }
+  .site-header nav a { padding-left: 8px; padding-right: 8px; }
+  .hero-copy { padding: 36px 24px; }
+  .auth-card { border: 0; padding: 12px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
+}

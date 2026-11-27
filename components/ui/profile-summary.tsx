@@ -1,0 +1,4 @@
+import Image from "next/image";
+import { cn } from "@/lib/utils";
+function ProfileSummary({ name, imageUrl, subtitle, meta, action, className }: { name: string; imageUrl?: string | null; subtitle?: string; meta?: React.ReactNode; action?: React.ReactNode; className?: string }) { return <section className={cn("flex items-center gap-4 rounded-2xl border bg-card p-5", className)}><div className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary/10 font-bold text-primary">{imageUrl ? <Image src={imageUrl} alt="" fill sizes="56px" className="object-cover"/> : name.slice(0, 1)}</div><div className="min-w-0 flex-1"><h3 className="truncate font-bold">{name}</h3>{subtitle && <p className="mt-0.5 truncate text-sm text-muted-foreground">{subtitle}</p>}{meta && <div className="mt-2 text-sm">{meta}</div>}</div>{action}</section>; }
+export { ProfileSummary };

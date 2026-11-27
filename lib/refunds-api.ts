@@ -1,0 +1,3 @@
+export type RefundSummary={orderId:string;participantNickname:string;status:"REQUESTED"|"REVIEWING"|"COMPLETED"|"REJECTED";latePayment:boolean;requestedAmount:number;verifiedReceivedAmount:number|null;requestedAt:string;receiptVerifiedAt:string|null;receiptVerifiedBy:string|null;processedAt:string|null;processedBy:string|null;reason:string;decisionReason:string|null;transferAcknowledged:boolean};
+export type RefundDetail={refund:RefundSummary|null;account:{bankName:string;accountNumber:string;accountHolder:string}|null;enabled:boolean};
+export const refundLabels={REQUESTED:"환불 요청",REVIEWING:"검토 중",COMPLETED:"수동 환불 완료 기록",REJECTED:"반려"};

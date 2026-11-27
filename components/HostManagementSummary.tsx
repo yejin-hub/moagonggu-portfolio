@@ -1,0 +1,18 @@
+"use client";
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { backendUrl } from "@/lib/backend-auth";
+import type { HostSecondPayments, OrderResponse, ShipmentResponse } from "@/lib/group-buy-api";
+import { AnnouncementPanel } from "@/components/AnnouncementPanel";
+
+export function HostManagementSummary({groupId}:{groupId:string}) {
+  const [counts,setCounts]=useState<{pending:number;recipients:number;payments:number;shipments:number;stage:string;description:string}|null>(null);const [error,setError]=useState("");
+  useEffect(()=>{const controller=new AbortController();const options={credentials:"include" as const,cache:"no-store" as const,signal:controller.signal};Promise.all([
+    fetch(`${backendUrl}/api/me/group-buys/${groupId}/orders`,options).then(r=>r.ok?r.json():Promise.reject()),
+    fetch(`${backendUrl}/api/me/group-buys/${groupId}/recipients`,options).then(r=>r.ok?r.json():Promise.reject()),
+    fetch(`${backendUrl}/api/me/group-buys/${groupId}/second-payments`,options).then(r=>r.ok?r.json():Promise.reject()),
+    fetch(`${backendUrl}/api/me/group-buys/${groupId}/shipments`,options).then(r=>r.ok?r.json():Promise.reject()),
+  ]).then(([orders,recipients,payments,shipments]:[OrderResponse[],{targetCount:number;submittedCount:number},HostSecondPayments,ShipmentResponse[]])=>{const pending=orders.filter(o=>o.status==="PENDING").length;const address=recipients.targetCount-recipients.submittedCount;const second=payments.payments.filter(p=>p.status==="PENDING").length;const delivery=shipments.filter(s=>s.canPrepare||s.canShip||s.canDeliver||s.canCompleteTransaction).length;const active=orders.filter(o=>o.status!=="CANCELLED");const allCompleted=active.length>0&&active.every(o=>o.status==="COMPLETED");const stage=payments.logistics.status==="ARRIVED"?(address>0?"배송지 수집":second>0?"2차금 확인":delivery>0?"국내 배송·완료 반영":allCompleted?"현재 주문 모두 거래 완료":"현재 처리 대기 없음"):payments.logistics.status==="INTERNATIONAL_SHIPPING"?"해외 배송 중":payments.logistics.status==="EXTERNAL_ORDERED"?"해외 주문 완료":"주문·1차금";const description=allCompleted?"현재 유효 주문은 모두 거래 완료 상태입니다. 공구 모집 상태와는 별도로 집계됩니다.":delivery===0&&payments.logistics.status==="ARRIVED"?"자동 집계상 지금 처리할 작업이 없습니다. 주문별 거래 완료 여부는 주문 관리에서 확인하세요.":"아래에는 지금 확인하거나 처리해야 할 항목만 모았습니다.";setCounts({pending,recipients:address,payments:second,shipments:delivery,stage,description});}).catch(()=>{if(!controller.signal.aborted)setError("관리 요약을 불러오지 못했습니다.")});return()=>controller.abort()},[groupId]);
+  if(error)return <p role="alert">{error}</p>;if(!counts)return <p>현재 단계를 확인하는 중입니다.</p>;const root=`/mypage/hosted/${groupId}`;
+  return <section><div className="rounded-3xl border border-primary/30 bg-secondary p-6 text-foreground shadow-sm sm:p-8"><p className="text-sm font-semibold text-brand-strong">현재 진행 단계</p><h2 className="mt-2 text-3xl font-bold">{counts.stage}</h2><p className="mt-3 text-sm text-muted-foreground">{counts.description}</p></div><AnnouncementPanel groupId={groupId} management preview/><div className="mt-5 grid gap-4 sm:grid-cols-2">{[["orders","주문·1차금",counts.pending],["recipients","배송지 미제출",counts.recipients],["payments","2차금 확인",counts.payments],["shipments","배송·거래 완료 반영",counts.shipments]].map(([path,label,count])=><Link key={path} href={`${root}/${path}`} className="group rounded-2xl border border-border bg-card p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md"><p className="text-sm text-muted-foreground">{label}</p><p className="mt-2 text-3xl font-bold text-brand-strong">{count}건</p><p className="mt-3 text-xs font-semibold text-muted-foreground group-hover:text-brand-strong">관리 화면으로 이동 →</p></Link>)}</div></section>;
+}
