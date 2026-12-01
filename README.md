@@ -312,16 +312,6 @@ $env:GRADLE_USER_HOME = "$env:TEMP\moagonggu-gradle-home"
 .\gradlew.bat test --tests "com.moagonggu.backend.inquiry.InquiryServiceTests"
 ```
 
-별도 홈은 Wrapper 배포본과 의존성을 다시 받을 수 있습니다. 운영 DB에 연결되지 않는 테스트부터 선택하고, 전역 캐시 파일을 삭제하거나 권한을 완화하지 마세요.
-
-## 배포와 로컬 실행
-
-- 프런트엔드: [moagonggu.vercel.app](https://moagonggu.vercel.app)
-- 백엔드: [moagonggu.onrender.com](https://moagonggu.onrender.com)
-
-Render 무료 서버는 유휴 상태에서 첫 요청에 기동 지연이 생길 수 있습니다. 두 주소의 현재 가동·기능 상태는 README 작성 시 별도로 확인하지 않았습니다.
-
-로컬에서는 **별도 격리 PostgreSQL**을 준비하고, 먼저 백엔드를 실행합니다. Flyway가 시작 시 스키마를 적용하므로 접속 대상과 마이그레이션 권한을 확인하세요. V20 검색 인덱스에는 `pg_trgm` 생성 권한이 필요합니다. 예시는 실제 비밀번호를 포함하지 않습니다.
 
 ```powershell
 Set-Location backend
